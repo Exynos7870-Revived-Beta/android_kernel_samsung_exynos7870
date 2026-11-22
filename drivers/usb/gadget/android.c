@@ -36,8 +36,10 @@
 #include "gadget_chips.h"
 
 #include "../function/f_fs.c"
+#ifdef CONFIG_SND
 #include "../function/f_audio_source.c"
 #include "../function/f_midi.c"
+#endif
 #include "../function/f_mass_storage.c"
 #include "../function/f_adb.c"
 #ifdef CONFIG_USB_ANDROID_SAMSUNG_MTP
@@ -1359,6 +1361,7 @@ static struct android_usb_function dm_function = {
 
 #endif
 
+#ifdef CONFIG_SND
 static int audio_source_function_init(struct android_usb_function *f,
 			struct usb_composite_dev *cdev)
 {
@@ -1476,6 +1479,7 @@ static struct android_usb_function midi_function = {
 	.bind_config	= midi_function_bind_config,
 	.attributes	= midi_function_attributes,
 };
+#endif
 
 
 static struct android_usb_function *supported_functions[] = {
@@ -1490,12 +1494,16 @@ static struct android_usb_function *supported_functions[] = {
 #endif
 	&mass_storage_function,
 	&accessory_function,
+#ifdef CONFIG_SND
 	&audio_source_function,
+#endif
 #ifdef CONFIG_USB_ANDROID_SAMSUNG_COMPOSITE
 	&dm_function,
 	&conn_gadget_function,
 #endif
+#ifdef CONFIG_SND
 	&midi_function,
+#endif
 #ifdef CONFIG_USB_ANDROID_SAMSUNG_CCR_PROTOCOL
 	&ccr_function,
 #endif		

@@ -1046,3 +1046,6 @@ MODULE_ALIAS_CHARDEV_MAJOR(VIDEO_MAJOR);
  * c-basic-offset: 8
  * End:
  */
+
+/* Default weak camera_class fallback when fimc-is2 is disabled */
+struct class *camera_class __attribute__((weak)) = NULL;
