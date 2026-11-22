@@ -67,30 +67,30 @@ void audmixer_put_sync(void);
  */
 bool is_cp_aud_enabled(void);
 #else
-int audmixer_hw_params(struct snd_pcm_substream *substream,
+static inline int audmixer_hw_params(struct snd_pcm_substream *substream,
 				struct snd_pcm_hw_params *params,
 				int bfs, enum audmixer_if_t interface)
 {
 	return 0;
 }
 
-void audmixer_startup(enum audmixer_if_t interface)
+static inline void audmixer_startup(enum audmixer_if_t interface)
 {
 }
 
-void audmixer_shutdown(enum audmixer_if_t interface)
+static inline void audmixer_shutdown(enum audmixer_if_t interface)
 {
 }
 
-void audmixer_get_sync(void)
+static inline void audmixer_get_sync(void)
 {
 }
 
-void audmixer_put_sync(void)
+static inline void audmixer_put_sync(void)
 {
 }
 
-bool is_cp_aud_enabled(void)
+static inline bool is_cp_aud_enabled(void)
 {
 	return false;
 }
