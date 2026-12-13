@@ -5033,7 +5033,7 @@ static int __init synaptics_rmi4_init(void)
 		return -ENODEV;
 	}
 
-	if (bootmode == 2) {
+	if (0 && bootmode == 2) {
 		pr_err("%s : Do not load driver due to : device entered recovery mode %d\n", __func__, bootmode);
 		return -ENODEV;
 	}
