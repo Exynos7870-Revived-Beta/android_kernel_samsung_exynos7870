@@ -150,7 +150,7 @@ CONFIG_BLK_DEV_INITRD=y
 CONFIG_INITRAMFS_SOURCE=""
 CONFIG_RD_GZIP=y
 # CONFIG_RD_BZIP2 is not set
-# CONFIG_RD_LZMA is not set
+CONFIG_RD_LZMA=y
 # CONFIG_RD_XZ is not set
 # CONFIG_RD_LZO is not set
 # CONFIG_RD_LZ4 is not set
@@ -451,7 +451,7 @@ CONFIG_UH_RKP=y
 CONFIG_TIMA_RKP_4G=y
 # CONFIG_RKP_KDP is not set
 # CONFIG_TIMA_TEST_INFRA is not set
-# CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE is not set
+CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE=y
 
 #
 # Userspace binary formats
@@ -4940,3 +4940,4 @@ CONFIG_SIGNATURE=y
 CONFIG_LIBFDT=y
 CONFIG_OID_REGISTRY=y
 CONFIG_ARCH_HAS_SG_CHAIN=y
+CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES="exynos7870-j7toplte_kor_skt_00 exynos7870-j7toplte_kor_skt_01 exynos7870-j7toplte_kor_skt_02 exynos7870-j7toplte_kor_skt_03 exynos7870-j7toplte_kor_skt_04 exynos7870-j7toplte_usa_att_00 exynos7870-j7toplte_usa_att_01 exynos7870-j7toplte_usa_att_02 exynos7870-j7toplte_usa_att_04 exynos7870-j7toplte_usa_tmo_00 exynos7870-j7toplte_usa_tmo_01 exynos7870-j7toplte_usa_tmo_02 exynos7870-j7toplte_usa_tmo_04"
