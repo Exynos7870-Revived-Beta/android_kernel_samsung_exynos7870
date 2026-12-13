@@ -150,7 +150,7 @@ CONFIG_BLK_DEV_INITRD=y
 CONFIG_INITRAMFS_SOURCE=""
 CONFIG_RD_GZIP=y
 # CONFIG_RD_BZIP2 is not set
-# CONFIG_RD_LZMA is not set
+CONFIG_RD_LZMA=y
 # CONFIG_RD_XZ is not set
 # CONFIG_RD_LZO is not set
 # CONFIG_RD_LZ4 is not set
@@ -449,7 +449,7 @@ CONFIG_UH_RKP=y
 CONFIG_TIMA_RKP_4G=y
 # CONFIG_RKP_KDP is not set
 # CONFIG_TIMA_TEST_INFRA is not set
-# CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE is not set
+CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE=y
 
 #
 # Userspace binary formats
@@ -4902,3 +4902,4 @@ CONFIG_ARCH_HAS_ATOMIC64_DEC_IF_POSITIVE=y
 # CONFIG_DDR is not set
 CONFIG_LIBFDT=y
 CONFIG_ARCH_HAS_SG_CHAIN=y
+CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES="exynos7870-gtactive2lte_chn_open_03 exynos7870-gtactive2lte_chn_open_04 exynos7870-gtactive2lte_eur_open_00 exynos7870-gtactive2lte_eur_open_02 exynos7870-gtactive2lte_eur_open_03 exynos7870-gtactive2lte_eur_open_04 exynos7870-gtactive2lte_usa_open_04 exynos7870-gtactive2lte_usa_open_05 exynos7870-gtactive2lte_usa_open_06 exynos7870-gtactive2wifi_eur_open_00 exynos7870-gtactive2wifi_eur_open_02 exynos7870-gtactive2wifi_eur_open_03 exynos7870-gtactive2wifi_eur_open_04"
