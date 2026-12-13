@@ -25,7 +25,7 @@ enum audmixer_if_t {
  *
  * Returns 0 on success, else an error code.
  */
-static inline int audmixer_hw_params(struct snd_pcm_substream *substream,
+int audmixer_hw_params(struct snd_pcm_substream *substream,
 				struct snd_pcm_hw_params *params,
 				int bfs, enum audmixer_if_t interface);
 
@@ -35,7 +35,7 @@ static inline int audmixer_hw_params(struct snd_pcm_substream *substream,
  *
  * interface: The ID of the target interface
  */
-static inline void audmixer_startup(enum audmixer_if_t interface);
+void audmixer_startup(enum audmixer_if_t interface);
 
 /**
  * audmixer_shutdown(): Called after the end of mixer operations. This function
@@ -43,7 +43,7 @@ static inline void audmixer_startup(enum audmixer_if_t interface);
  *
  * interface: The ID of the target interface
  */
-static inline void audmixer_shutdown(enum audmixer_if_t interface);
+void audmixer_shutdown(enum audmixer_if_t interface);
 
 /**
  * audmixer_get_sync(): Call runtime resume function of mixer. The codec driver
@@ -51,21 +51,21 @@ static inline void audmixer_shutdown(enum audmixer_if_t interface);
  * codec driver can make use of this API to power on the mixer driver before
  * starting its own resume sequence.
  */
-static inline void audmixer_get_sync(void);
+void audmixer_get_sync(void);
 
 /**
 * audmixer_put_sync(): Call runtime suspend function of mixer. This function is
  * the counterpart of s2801x_put_sync() function and it is designed to balance
  * the resume call made through s2801x_get_sync().
  */
-static inline void audmixer_put_sync(void);
+void audmixer_put_sync(void);
 
 /**
  * is_cp_aud_enabled(void): Checks the current status of CP path
  *
  * Returns true if CP audio path is enabled, false otherwise.
  */
-static inline bool is_cp_aud_enabled(void);
+bool is_cp_aud_enabled(void);
 #else
 static inline int audmixer_hw_params(struct snd_pcm_substream *substream,
 				struct snd_pcm_hw_params *params,
