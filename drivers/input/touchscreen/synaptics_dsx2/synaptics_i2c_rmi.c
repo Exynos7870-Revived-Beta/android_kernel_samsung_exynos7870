@@ -4489,6 +4489,12 @@ static int synaptics_rmi4_suspend(struct device *dev)
 	input_dbg(false, &rmi4_data->i2c_client->dev, "%s\n", __func__);
 
 	mutex_lock(&rmi4_data->input_dev->mutex);
+#ifdef CONFIG_FB
+	if (!rmi4_data->fb_ready) {
+		mutex_unlock(&rmi4_data->input_dev->mutex);
+		return 0;
+	}
+#endif
 
 	if (rmi4_data->input_dev->users) {
 #ifdef USE_SENSOR_SLEEP
@@ -4520,6 +4526,12 @@ static int synaptics_rmi4_resume(struct device *dev)
 	input_dbg(false, &rmi4_data->i2c_client->dev, "%s\n", __func__);
 
 	mutex_lock(&rmi4_data->input_dev->mutex);
+#ifdef CONFIG_FB
+	if (!rmi4_data->fb_ready) {
+		mutex_unlock(&rmi4_data->input_dev->mutex);
+		return 0;
+	}
+#endif
 
 	if (rmi4_data->input_dev->users) {
 #ifdef USE_SENSOR_SLEEP
