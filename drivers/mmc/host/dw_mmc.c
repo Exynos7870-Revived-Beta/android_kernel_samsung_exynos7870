@@ -4112,10 +4112,13 @@ int dw_mci_probe(struct dw_mci *host)
 		goto err_workqueue;
 	}
 
-	 if (drv_data && drv_data->misc_control
-			 && host->pdata->cd_type == DW_MCI_CD_GPIO)
-		 drv_data->misc_control(host, CTRL_REQUEST_EXT_IRQ,
-				 dw_mci_detect_interrupt);
+	if (drv_data && drv_data->misc_control
+			&& host->pdata->cd_type == DW_MCI_CD_GPIO) {
+		drv_data->misc_control(host, CTRL_REQUEST_EXT_IRQ,
+				dw_mci_detect_interrupt);
+		if (host->card_detect_cnt == 0)
+			queue_work(host->card_workqueue, &host->card_work);
+	}
 	if (drv_data && drv_data->misc_control)
 		 drv_data->misc_control(host, CTRL_ADD_SYSFS, NULL);
 
