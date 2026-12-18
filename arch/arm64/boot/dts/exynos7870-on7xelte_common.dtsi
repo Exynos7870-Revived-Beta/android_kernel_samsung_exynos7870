@@ -299,14 +299,14 @@
 		supports-erase;
 		sd-uhs-sdr50;
 		sd-uhs-sdr104;
-		card-detect-gpio;
+		/* card-detect-gpio; */
 		clock-gate;
 		bypass-smu;
 		bypass-for-allpass;
 		use-fine-tuning;
 		card-init-hwacg-ctrl;
 		only_once_tune;
-		skip-init-mmc-scan;
+		/* skip-init-mmc-scan; */
 		samsung,voltage-int-extra = <0x7>;
 		ignore-phase = <(1 << 7)>;
 		fifo-depth = <0x40>;
@@ -337,9 +337,9 @@
 		pinctrl-3 = <&sd2_clk_fast_slew_rate_3x>;
 		pinctrl-4 = <&sd2_clk_fast_slew_rate_4x>;
 
-		card-detect = <&gpa0 1 0xf>;
-		card-detect-gpio;
-		sec-sd-slot-type = <2>; /* Hybrid Tray SD slot */
+		/* card-detect = <&gpa0 1 0xf>; */
+		/* card-detect-gpio; */
+		sec-sd-slot-type = <0>; /* No detect GPIO SD slot case */
 
 		slot@0 {
 			reg = <0>;
